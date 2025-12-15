@@ -1,0 +1,57 @@
+[gd_scene load_steps=6 format=3 uid="uid://dwp3wdv8u6s7e"]
+
+[ext_resource type="Script" uid="uid://xksnd8tbpa22" path="res://scripts/PlaneController.gd" id="1_htwsl"]
+[ext_resource type="PackedScene" uid="uid://468xl2ht5meg" path="res://assets/plane/plane.tscn" id="2_o76lv"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_f2x3u"]
+height = 2.482544
+radius = 0.51660156
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oqb35"]
+size = Vector3(3.9117107, 0.092315674, 1.1860504)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o76lv"]
+radius = 0.5751953
+height = 3.149109
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 3
+collision_mask = 5
+up_direction = Vector3(0, 0.099503726, 0.9950372)
+wall_min_slide_angle = 0.43633232
+platform_floor_layers = 4294901765
+script = ExtResource("1_htwsl")
+
+[node name="Plane" parent="." instance=ExtResource("2_o76lv")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+
+[node name="CollisionBody" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -1.07864455e-08, 0.24676514)
+shape = SubResource("CylinderShape3D_f2x3u")
+
+[node name="CollisionWing" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.003704071, -0.034744263, -0.0519104)
+shape = SubResource("BoxShape3D_oqb35")
+
+[node name="Hitbox" type="Area3D" parent="."]
+collision_layer = 7
+collision_mask = 5
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -1.2369863e-08, 0.2829895)
+shape = SubResource("CapsuleShape3D_o76lv")
+
+[node name="CollisionWing" type="CollisionShape3D" parent="Hitbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.019444466, -0.034744263, -0.057029724)
+shape = SubResource("BoxShape3D_oqb35")
+
+[node name="BombSpawn" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.87277615, 0)
+
+[node name="MissileSpawn1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0080569, -0.40591633, -0.19208312)
+
+[node name="MissileSpawn2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.9981432, -0.40965772, -0.19208312)
+
+[connection signal="body_entered" from="Hitbox" to="." method="_on_hitbox_body_entered"]

@@ -1,0 +1,147 @@
+[gd_scene load_steps=7 format=3 uid="uid://byujcqyvgnvbv"]
+
+[ext_resource type="PackedScene" uid="uid://dywvwcpmfcn57" path="res://assets/buildings/tower_base.tscn" id="1_urwl6"]
+[ext_resource type="PackedScene" uid="uid://crrhww3y8c1s8" path="res://assets/buildings/tower_top.tscn" id="2_r0q8f"]
+[ext_resource type="PackedScene" uid="uid://cjdvn2hng3iau" path="res://assets/buildings/wall.tscn" id="3_cvpjy"]
+[ext_resource type="PackedScene" uid="uid://b53ihu064ixr3" path="res://assets/buildings/tower_mid.tscn" id="4_fgxwg"]
+[ext_resource type="PackedScene" uid="uid://c7b8hekb6hgia" path="res://assets/barrel/barrel.tscn" id="5_cvpjy"]
+[ext_resource type="PackedScene" uid="uid://biluu7nw30fel" path="res://assets/gnomes/gnome.tscn" id="6_fgxwg"]
+
+[node name="GateFort" type="Node3D"]
+
+[node name="tower_base" parent="." instance=ExtResource("1_urwl6")]
+
+[node name="tower_base2" parent="." instance=ExtResource("1_urwl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, 0)
+
+[node name="tower_base3" parent="." instance=ExtResource("1_urwl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, 0)
+
+[node name="tower_top" parent="." instance=ExtResource("2_r0q8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+
+[node name="tower_base4" parent="." instance=ExtResource("1_urwl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 0, -28)
+
+[node name="tower_top4" parent="." instance=ExtResource("2_r0q8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 11, -28)
+
+[node name="tower_base5" parent="." instance=ExtResource("1_urwl6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 0, -28)
+
+[node name="tower_top5" parent="." instance=ExtResource("2_r0q8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 11, -28)
+
+[node name="wall" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 0, 0)
+
+[node name="wall2" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -18, 0, 0)
+
+[node name="wall3" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 0)
+
+[node name="wall4" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="wall5" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28, 0, -10)
+
+[node name="wall6" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28, 0, -18)
+
+[node name="wall7" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -28, 0, -10)
+
+[node name="wall8" parent="." instance=ExtResource("3_cvpjy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -28, 0, -18)
+
+[node name="tower_mid" parent="." instance=ExtResource("4_fgxwg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 11, 0)
+
+[node name="tower_mid2" parent="." instance=ExtResource("4_fgxwg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 11, 0)
+
+[node name="tower_top2" parent="." instance=ExtResource("2_r0q8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28, 22, 0)
+
+[node name="tower_top3" parent="." instance=ExtResource("2_r0q8f")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 22, 0)
+
+[node name="Barrel" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, 5)
+
+[node name="Barrel2" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.1154, 0, 5)
+
+[node name="Barrel3" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 25.29184, 10.995118, -25.069595)
+
+[node name="Barrel4" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.576103, 6.5, -7.359726)
+
+[node name="Barrel5" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 19.66262, 0, -5.5068417)
+
+[node name="Barrel6" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.090029, 10.995117, 1.2684059)
+
+[node name="Barrel7" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.460033, 10.995117, 1.2821155)
+
+[node name="Barrel8" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.908728, 10.995117, -1.1149436)
+
+[node name="Barrel9" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.562027, 0, -24.786537)
+
+[node name="Barrel10" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -28.228806, 0, -25.126799)
+
+[node name="Barrel11" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5231454, 0, 1.0080795)
+
+[node name="Barrel12" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9684564, 0, 0.72296596)
+
+[node name="Barrel13" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.101397, 10.995117, -0.07290661)
+
+[node name="Barrel14" parent="." instance=ExtResource("5_cvpjy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.31998, 10.995117, 1.7110975)
+
+[node name="Gnome" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(-0.32447875, 0, -0.945893, 0, 1, 0, 0.945893, 0, -0.32447875, -30.407618, 22.008806, 2.4067583)
+
+[node name="Gnome2" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(0.5412387, 0, -0.84086895, 0, 1, 0, 0.84086895, 0, 0.5412387, -26.175158, 22.008806, 2.6637573)
+
+[node name="Gnome3" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(0.1376174, 0, -0.9904855, 0, 1, 0, 0.9904855, 0, 0.1376174, -14.1546135, 6.502824, 1.5720468)
+
+[node name="Gnome4" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(-0.13734083, 0, -0.9905239, 0, 1, 0, 0.9905239, 0, -0.13734083, 14.278219, 6.502823, 0.69933987)
+
+[node name="Gnome5" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(0.13208334, 0, -0.9912386, 0, 1, 0, 0.9912386, 0, 0.13208334, -1.8446023, 10.997941, -1.5635796)
+
+[node name="Gnome6" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(-0.40695983, 0, -0.91344607, 0, 1, 0, 0.91344607, 0, -0.40695983, 2.0729902, 10.997941, 1.0656042)
+
+[node name="Gnome7" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(-0.12524663, 0, -0.99212563, 0, 1, 0, 0.99212563, 0, -0.12524663, 26.261276, 22.008806, 2.1924543)
+
+[node name="Gnome8" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(0.4191669, 0, -0.9079092, 0, 1, 0, 0.9079092, 0, 0.4191669, 30.510265, 22.008804, 1.216382)
+
+[node name="Gnome9" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(0.2599821, 0, -0.9656134, 0, 1, 0, 0.9656134, 0, 0.2599821, -30.504745, 10.997941, -28.225945)
+
+[node name="Gnome10" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -24.947739, 10.997941, -26.988739)
+
+[node name="Gnome11" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(-0.37005484, 0, -0.9290099, 0, 1, 0, 0.9290099, 0, -0.37005484, 27.253542, 10.997941, -29.658764)
+
+[node name="Gnome12" parent="." instance=ExtResource("6_fgxwg")]
+transform = Transform3D(-0.9265089, 0, -0.3762729, 0, 1, 0, 0.3762729, 0, -0.9265089, 29.068024, 10.997941, -26.857409)

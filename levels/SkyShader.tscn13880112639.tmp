@@ -1,0 +1,203 @@
+[gd_scene load_steps=17 format=3 uid="uid://r7i8o5xny8ul"]
+
+[ext_resource type="PackedScene" uid="uid://dfa5ebuqb2vxb" path="res://assets/turret.tscn" id="1_tx13p"]
+[ext_resource type="Shader" uid="uid://bbtilegpor6oc" path="res://sky.gdshader" id="2_mga7b"]
+[ext_resource type="PackedScene" uid="uid://duybw37apgca7" path="res://assets/water.tscn" id="3_7qemm"]
+[ext_resource type="PackedScene" uid="uid://dwp3wdv8u6s7e" path="res://assets/plane/Player.tscn" id="4_gabu4"]
+[ext_resource type="Script" uid="uid://cv1aap8a26srq" path="res://scripts/camera_3d.gd" id="5_cg2k2"]
+[ext_resource type="PackedScene" uid="uid://cwmg7w8u1iohe" path="res://assets/terrain/Platform_01.tscn" id="6_svd30"]
+[ext_resource type="PackedScene" uid="uid://dqnpwnc6ult3q" path="res://assets/Fort_01.tscn" id="7_8qc8a"]
+[ext_resource type="PackedScene" uid="uid://b8gl8d34ndeij" path="res://assets/Tower_01.tscn" id="8_co1fo"]
+[ext_resource type="PackedScene" uid="uid://biluu7nw30fel" path="res://assets/gnomes/gnome.tscn" id="9_naqkg"]
+
+[sub_resource type="Curve" id="Curve_6xod0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2389937, 1), 0.0, 0.0, 0, 0, Vector2(0.8459119, 0.79508185), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_wi77x"]
+curve = SubResource("Curve_6xod0")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tjy5o"]
+seed = 1
+frequency = 0.0068
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gv35t"]
+noise = SubResource("FastNoiseLite_tjy5o")
+seamless = true
+seamless_blend_skirt = 0.347
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lniu3"]
+shader = ExtResource("2_mga7b")
+shader_parameter/cloud_shape_sampler = SubResource("NoiseTexture2D_gv35t")
+shader_parameter/cloud_noise_sampler = SubResource("NoiseTexture2D_gv35t")
+shader_parameter/cloud_curves = SubResource("CurveTexture_wi77x")
+shader_parameter/clouds_samples = 32
+shader_parameter/shadow_sample = 4
+shader_parameter/clouds_density = 0.40000000596048
+shader_parameter/clouds_scale = 1.0
+shader_parameter/clouds_smoothness = 0.02999999932944
+shader_parameter/clouds_light_color = Color(1, 1, 1, 1)
+shader_parameter/clouds_shadow_intensity = 1.0
+shader_parameter/high_clouds_sampler = SubResource("NoiseTexture2D_gv35t")
+shader_parameter/high_clouds_density = 0.20000000298024
+shader_parameter/top_color = Color(0.5647059, 0.77254903, 0.8627451, 1)
+shader_parameter/bottom_color = Color(0.12156863, 0.54509807, 0.9098039, 1)
+shader_parameter/sun_scatter = Color(0.23753929, 0.23753908, 0.23753902, 1)
+shader_parameter/astro_tint = Color(0.98039216, 0.95686275, 0.68235296, 1)
+shader_parameter/astro_scale = 9.000000134110799
+shader_parameter/astro_intensity = 3.0
+shader_parameter/stars_intensity = 0.0
+shader_parameter/shooting_stars_intensity = 0.0
+shader_parameter/shooting_star_tint = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_4fmre"]
+sky_material = SubResource("ShaderMaterial_lniu3")
+
+[sub_resource type="Environment" id="Environment_njsg6"]
+background_mode = 2
+sky = SubResource("Sky_4fmre")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+tonemap_exposure = 1.35
+ssr_fade_in = 0.13995492
+ssr_fade_out = 1.5157166
+glow_intensity = 3.22
+glow_strength = 0.28
+glow_bloom = 0.06
+fog_enabled = true
+fog_light_color = Color(0.20903796, 0.6147407, 0.8791036, 1)
+fog_density = 0.002
+fog_sky_affect = 0.295
+fog_height_density = 7.7036
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.22830316, 0.47838503, 1, 1)
+volumetric_fog_emission = Color(0.7413839, 0.74138486, 0.7413843, 1)
+volumetric_fog_gi_inject = 1.19
+volumetric_fog_anisotropy = -0.15
+volumetric_fog_length = 285.08
+volumetric_fog_detail_spread = 3.4822028
+volumetric_fog_sky_affect = 0.1
+
+[node name="World" type="Node3D"]
+
+[node name="HUD" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1153.0
+offset_bottom = 646.0
+
+[node name="Label" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 22.0
+offset_right = 71.0
+offset_bottom = 45.0
+text = "SCORE"
+
+[node name="Health" type="Label" parent="HUD"]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 54.0
+offset_right = 75.0
+offset_bottom = 77.0
+text = "Health:"
+
+[node name="Turret" parent="HUD" instance=ExtResource("1_tx13p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.96495, 31.281939, -1.198082)
+
+[node name="Turret2" parent="HUD" instance=ExtResource("1_tx13p")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.371323, 47.534245, 111.25914)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_njsg6")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.34062558, 0.9401991, 0, -0.9401991, -0.34062558, 0, 88.572845, 0)
+light_energy = 0.9
+
+[node name="Water" parent="." groups=["ground"] instance=ExtResource("3_7qemm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.3462906, 0.26153183, -0.5431061)
+
+[node name="Plane" parent="." instance=ExtResource("4_gabu4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 32.35301, 366.4242)
+max_health = null
+turn_speed = 1.1
+pitch_speed = 1.0
+level_speed = null
+throttle_delta = null
+acceleration = 10.0
+
+[node name="Camera3D" type="Camera3D" parent="." groups=["player_camera"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 59.95449, 619.66693)
+script = ExtResource("5_cg2k2")
+lerp_speed = 5.0
+target_path = NodePath("../Plane")
+offset = Vector3(0, 7, 20)
+
+[node name="Buildings" type="Node" parent="."]
+
+[node name="Island" type="Node" parent="."]
+
+[node name="StaticBody3D" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -46.03249, 0)
+
+[node name="StaticBody3D2" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.45471954, 0, 0.2631282, 0, 0.5242352, 0, -0.39889067, 0, 0.29995573, -67.63579, 3.8861809, -58.268944)
+
+[node name="StaticBody3D4" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(-0.010689672, 0, 0.33643913, 0, 0.5242352, 0, -0.37427127, 0, -0.00960914, 70.88742, 20.138496, 80.1242)
+
+[node name="StaticBody3D3" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.3359425, 0, -0.029123425, 0, 0.5242352, 0, 0.034171194, 0, 0.28631696, 5.9134026, 16.423859, -75.337296)
+
+[node name="StaticBody3D5" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.010329805, 0, -0.28765965, 0, 0.5242352, 0, 0.33751792, 0, 0.008803872, 82.798706, 1.7014008, 21.719032)
+
+[node name="StaticBody3D9" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.010456828, 0, -0.17208157, 0, 0.5242352, 0, 0.3416683, 0, 0.005266586, 113.016594, 13.182083, -43.36397)
+
+[node name="StaticBody3D10" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.34018812, 0, -0.016844943, 0, 0.5242351, 0, 0.03344566, 0, 0.17133607, 72.12384, 8.643513, -95.939125)
+
+[node name="StaticBody3D6" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.0062463926, 0, -0.12874635, -0.060941167, 0.06242558, -0.0011765396, 0.19478512, 0.019530686, 0.0037605516, 66.78385, 47.618813, 35.290497)
+
+[node name="StaticBody3D7" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.0061954646, 0, -0.17602386, 0, 0.32512662, 0, 0.20243172, 0, 0.00538724, 66.78385, 33.60472, 4.3407936)
+
+[node name="StaticBody3D8" parent="Island" groups=["ground"] instance=ExtResource("6_svd30")]
+transform = Transform3D(0.2549409, -0.0204787, -0.1192681, 0.06684852, 0.18339594, -1.8626451e-09, 0.29601973, -0.023778442, 0.10271718, 41.50644, 44.17672, -34.878616)
+
+[node name="Node3D" parent="." instance=ExtResource("7_8qc8a")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 13.000004, 4, -5.999996)
+
+[node name="Tower" parent="." instance=ExtResource("8_co1fo")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.130733, 46.357872, 59.977985)
+
+[node name="Tower2" parent="." instance=ExtResource("8_co1fo")]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, -58, 30, -37)
+
+[node name="Gnome" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 11, 30)
+
+[node name="Gnome2" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, -24, 15, 30)
+
+[node name="Gnome3" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(0.25881898, 0, -0.9659258, 0, 1, 0, 0.9659258, 0, 0.25881898, 14.444862, 15, 31.411545)
+
+[node name="Gnome4" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(-0.50000006, 0, -0.8660254, 0, 1, 0, 0.8660254, 0, -0.50000006, 46, 79, 62)
+
+[node name="Gnome5" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 51, 79, 58)
+
+[node name="Gnome6" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(0.49999997, 0, -0.86602545, 0, 1, 0, 0.86602545, 0, 0.49999997, -58, 63, -37)
+
+[node name="Gnome7" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13, 26, -4)
+
+[node name="Gnome8" parent="." instance=ExtResource("9_naqkg")]
+transform = Transform3D(-1, 0, 8.742278e-08, 0, 1, 0, -8.742278e-08, 0, -1, 10, 26, -6)

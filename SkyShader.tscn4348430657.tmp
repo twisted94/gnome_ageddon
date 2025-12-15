@@ -1,0 +1,105 @@
+[gd_scene load_steps=16 format=3 uid="uid://r7i8o5xny8ul"]
+
+[ext_resource type="Shader" uid="uid://bbtilegpor6oc" path="res://sky.gdshader" id="1_6xod0"]
+[ext_resource type="Texture2D" uid="uid://cofu7t7hvy212" path="res://assets/textures/Green/texture_10.png" id="2_lniu3"]
+[ext_resource type="PackedScene" uid="uid://o0qlgxg5o2ci" path="res://assets/tower.tscn" id="4_46f6b"]
+[ext_resource type="PackedScene" uid="uid://dwp3wdv8u6s7e" path="res://assets/plane/plane.tscn" id="4_kqs3a"]
+[ext_resource type="PackedScene" uid="uid://dggf3fh8tbag" path="res://camera_rig.tscn" id="4_s870c"]
+
+[sub_resource type="Curve" id="Curve_6xod0"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.2389937, 1), 0.0, 0.0, 0, 0, Vector2(0.8459119, 0.79508185), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_lniu3"]
+curve = SubResource("Curve_6xod0")
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_tjy5o"]
+seed = 1
+frequency = 0.0068
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_6xod0"]
+noise = SubResource("FastNoiseLite_tjy5o")
+seamless = true
+seamless_blend_skirt = 0.347
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_lniu3"]
+shader = ExtResource("1_6xod0")
+shader_parameter/cloud_shape_sampler = SubResource("NoiseTexture2D_6xod0")
+shader_parameter/cloud_noise_sampler = SubResource("NoiseTexture2D_6xod0")
+shader_parameter/cloud_curves = SubResource("CurveTexture_lniu3")
+shader_parameter/clouds_samples = 32
+shader_parameter/shadow_sample = 4
+shader_parameter/clouds_density = 0.40000000596048
+shader_parameter/clouds_scale = 1.0
+shader_parameter/clouds_smoothness = 0.02999999932944
+shader_parameter/clouds_light_color = Color(1, 1, 1, 1)
+shader_parameter/clouds_shadow_intensity = 1.0
+shader_parameter/high_clouds_sampler = SubResource("NoiseTexture2D_6xod0")
+shader_parameter/high_clouds_density = 0.20000000298024
+shader_parameter/top_color = Color(0.2838344, 0.5474577, 0.9999921, 1)
+shader_parameter/bottom_color = Color(0.3754371, 0.5864938, 1, 1)
+shader_parameter/sun_scatter = Color(0.29954752, 0.2995474, 0.29954752, 1)
+shader_parameter/astro_tint = Color(0.98039216, 0.95686275, 0.68235296, 1)
+shader_parameter/astro_scale = 9.000000134110799
+shader_parameter/astro_intensity = 3.0
+shader_parameter/stars_intensity = 0.0
+shader_parameter/shooting_stars_intensity = 0.0
+shader_parameter/shooting_star_tint = Color(0, 0, 0, 1)
+
+[sub_resource type="Sky" id="Sky_tjy5o"]
+sky_material = SubResource("ShaderMaterial_lniu3")
+
+[sub_resource type="Environment" id="Environment_njsg6"]
+background_mode = 2
+sky = SubResource("Sky_tjy5o")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tjy5o"]
+albedo_texture = ExtResource("2_lniu3")
+uv1_scale = Vector3(0.25, 0.25, 0.25)
+uv1_triplanar = true
+uv2_triplanar = true
+
+[sub_resource type="BoxMesh" id="BoxMesh_njsg6"]
+lightmap_size_hint = Vector2i(2002, 1013)
+material = SubResource("StandardMaterial3D_tjy5o")
+uv2_padding = 1.0
+size = Vector3(200, 1, 200)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5m8pp"]
+size = Vector3(200, 1.0150757, 200)
+
+[node name="World" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.34062558, 0.9401991, 0, -0.9401991, -0.34062558, 0, 88.572845, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_njsg6")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.36399078, 0.32743454, 0.24761581)
+mesh = SubResource("BoxMesh_njsg6")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.32339478, 0.5)
+shape = SubResource("BoxShape3D_5m8pp")
+
+[node name="Plane" parent="." instance=ExtResource("4_kqs3a")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.726213, 83.41478)
+
+[node name="CameraRig" parent="." groups=["camera_rig"] instance=ExtResource("4_s870c")]
+
+[node name="Tower" parent="." instance=ExtResource("4_46f6b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1, 15)
+
+[node name="Tower2" parent="." instance=ExtResource("4_46f6b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.050787, 0.8309326, 15.409832)
+
+[node name="Tower3" parent="." instance=ExtResource("4_46f6b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5517497, 0.8309326, 5.015259)
+
+[node name="Tower4" parent="." instance=ExtResource("4_46f6b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.44825, 0.8309326, 4.015259)

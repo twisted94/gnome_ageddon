@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://v6p66kwa6dxv"]
+
+[ext_resource type="PackedScene" uid="uid://btcqdhvgwpg85" path="res://assets/plane/Plane.glb" id="1_5mw5d"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_n0up0"]
+height = 2.7901611
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_6ih2u"]
+size = Vector3(3.5874023, 0.09448242, 0.72351074)
+
+[node name="Dead_plane" type="RigidBody3D"]
+mass = 5.0
+can_sleep = false
+
+[node name="Plane" parent="." instance=ExtResource("1_5mw5d")]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, -0.0034918785)
+
+[node name="BodyCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -8.48669e-09, 0.19415283)
+shape = SubResource("CapsuleShape3D_n0up0")
+
+[node name="WingCol" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.009521484, -0.045043945, -0.24127197)
+shape = SubResource("BoxShape3D_6ih2u")

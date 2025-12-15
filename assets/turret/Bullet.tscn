@@ -1,0 +1,43 @@
+[gd_scene load_steps=6 format=3 uid="uid://n01mm8nvpqix"]
+
+[ext_resource type="Script" uid="uid://daj4evjeaskdn" path="res://scripts/bullet.gd" id="1_c5w2o"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_c5w2o"]
+radius = 0.51847476
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c5w2o"]
+albedo_color = Color(0.91441905, 0, 0.27529228, 1)
+emission = Color(0.7924349, 0, 0.08890813, 1)
+emission_energy_multiplier = 7.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_lmv24"]
+material = SubResource("StandardMaterial3D_c5w2o")
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_lmv24"]
+radius = 0.6253362
+
+[node name="Bullet" type="Node3D" groups=["bullet"]]
+script = ExtResource("1_c5w2o")
+speed = 150.0
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." groups=["bullet"]]
+collision_layer = 4
+collision_mask = 2
+gravity_scale = 0.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, -0.00088500977, 0)
+shape = SubResource("SphereShape3D_c5w2o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D"]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0)
+mesh = SubResource("SphereMesh_lmv24")
+skeleton = NodePath("../..")
+
+[node name="HitArea" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="HitArea"]
+shape = SubResource("SphereShape3D_lmv24")
+
+[connection signal="body_entered" from="RigidBody3D" to="." method="_on_rigid_body_3d_body_entered"]
+[connection signal="body_entered" from="HitArea" to="." method="_on_hit_area_body_entered"]

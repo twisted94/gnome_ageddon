@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://b2p7c8l4rx3vb"]
+
+[ext_resource type="Script" uid="uid://r37b54li7sor" path="res://scripts/bomb.gd" id="1_sh0ys"]
+[ext_resource type="PackedScene" uid="uid://dbhd4otfsurti" path="res://assets/bomb/Bomb.glb" id="2_aea02"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_aea02"]
+radius = 0.323339
+
+[node name="RigidBody3D" type="RigidBody3D"]
+gravity_scale = 3.0
+script = ExtResource("1_sh0ys")
+explosion_radius = 30.0
+explosion_force = 100.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_aea02")
+
+[node name="Root Scene" parent="." instance=ExtResource("2_aea02")]

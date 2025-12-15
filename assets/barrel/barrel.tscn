@@ -1,0 +1,41 @@
+[gd_scene load_steps=6 format=3 uid="uid://c7b8hekb6hgia"]
+
+[ext_resource type="Script" uid="uid://f2t366nj3bas" path="res://scripts/barrel.gd" id="1_u1iod"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xvbrj"]
+albedo_color = Color(0.7241957, 0, 0.107026, 1)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_u1iod"]
+material = SubResource("StandardMaterial3D_xvbrj")
+cap_bottom = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8c8qa"]
+height = 2.8155518
+radius = 1.0058594
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_u1iod"]
+height = 3.147705
+radius = 1.2036133
+
+[node name="Barrel" type="RigidBody3D"]
+can_sleep = false
+script = ExtResource("1_u1iod")
+explosion_radius = 30.0
+explosion_force = 100.0
+death_score_reward = 80
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(2, 0, 0, 0, 1.4, 0, 0, 0, 2, 0, 1.4153545, 0)
+mesh = SubResource("CylinderMesh_u1iod")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4138794, 0)
+shape = SubResource("CylinderShape3D_8c8qa")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4187093, 0)
+shape = SubResource("CylinderShape3D_u1iod")
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]

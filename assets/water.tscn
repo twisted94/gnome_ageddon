@@ -1,0 +1,25 @@
+[gd_scene load_steps=4 format=3 uid="uid://duybw37apgca7"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1lu5u"]
+albedo_color = Color(2.0214916e-06, 0.49058372, 0.645218, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_2sbr4"]
+lightmap_size_hint = Vector2i(2504, 2504)
+material = SubResource("StandardMaterial3D_1lu5u")
+size = Vector2(10000, 10000)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_re6vu"]
+size = Vector3(2921.618, 1, 1627.0511)
+
+[node name="Water" type="Node3D"]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+mesh = SubResource("PlaneMesh_2sbr4")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.2996826, -4.9421864, -43.32196)
+shape = SubResource("BoxShape3D_re6vu")
+debug_color = Color(0, 0.6, 0.69803923, 1)

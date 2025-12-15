@@ -1,0 +1,84 @@
+[gd_scene load_steps=2 format=3 uid="uid://dggf3fh8tbag"]
+
+[sub_resource type="GDScript" id="GDScript_10888"]
+script/source = "extends Node3D
+
+@export var plane: Node3D                  # drag your Plane node here
+@export var follow_distance: float = 12.0  # how far back the camera sits
+@export var follow_height: float = 4.0     # how high above the plane
+@export var follow_lerp: float = 5.0       # smoothing factor
+
+# FOV kick
+@export var base_fov: float = 70.0
+@export var fov_boost: float = 12.0
+@export var fov_lerp_speed: float = 3.0
+
+# Camera shake
+@export var shake_strength: float = 0.2
+@export var shake_decay: float = 2.5
+
+@onready var spring: SpringArm3D = $SpringArm3D
+@onready var cam: Camera3D = $SpringArm3D/Camera3D
+
+var _shake_time: float = 0.0
+var _current_shake: float = 0.0
+var _original_cam_transform: Transform3D
+
+
+func _ready() -> void:
+	_original_cam_transform = cam.transform
+
+
+func _process(delta: float) -> void:
+	if not plane:
+		return
+
+	# -------------------
+	# 1️⃣ Camera Follow
+	# -------------------
+	var behind: Vector3 = -plane.transform.basis.z * follow_distance
+	var above: Vector3 = Vector3.UP * follow_height
+	var target_pos: Vector3 = plane.global_transform.origin + behind + above
+	global_transform.origin = global_transform.origin.lerp(target_pos, follow_lerp * delta)
+	look_at(plane.global_transform.origin, Vector3.UP)
+
+	# -------------------
+	# 2️⃣ FOV Kick
+	# -------------------
+	if \"forward_speed\" in plane and \"max_flight_speed\" in plane:
+		var t: float = plane.forward_speed / plane.max_flight_speed
+		var target_fov: float = base_fov + fov_boost * clamp(t, 0.0, 1.0)
+		cam.fov = lerpf(cam.fov, target_fov, fov_lerp_speed * delta)
+
+	# -------------------
+	# 3️⃣ Camera Shake
+	# -------------------
+	if _shake_time > 0.0:
+		_shake_time -= delta
+		_current_shake = lerpf(_current_shake, 0.0, shake_decay * delta)
+		var offset = Vector3(
+			randf_range(-_current_shake, _current_shake),
+			randf_range(-_current_shake, _current_shake),
+			randf_range(-_current_shake, _current_shake)
+		)
+		cam.transform = _original_cam_transform.translated(offset)
+	else:
+		cam.transform = _original_cam_transform
+
+
+# -------------------
+# Public method to trigger shake
+# -------------------
+func shake(strength: float = shake_strength, duration: float = 0.4) -> void:
+	_shake_time = duration
+	_current_shake = strength
+"
+
+[node name="CameraRig" type="Node3D" groups=["player_camera"]]
+script = SubResource("GDScript_10888")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="."]
+spring_length = 50.0
+margin = 20.0
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D"]

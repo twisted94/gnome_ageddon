@@ -1,0 +1,103 @@
+[gd_scene load_steps=6 format=3 uid="uid://br4p6nod6nhlt"]
+
+[ext_resource type="Script" uid="uid://d1upianaoyg6a" path="res://scripts/Button.gd" id="2_ccer4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fkf4o"]
+font_size = 52
+font_color = Color(0.8333462, 0, 0.10885037, 1)
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_y26ei"]
+sky_top_color = Color(0.26827037, 0.63525504, 0.7068871, 1)
+sky_horizon_color = Color(0.66291654, 0.83996034, 0.92962617, 1)
+ground_bottom_color = Color(0.24313726, 0.7019608, 1, 1)
+ground_horizon_color = Color(0.6560572, 0.8486945, 1, 1)
+ground_curve = 0.04756837
+
+[sub_resource type="Sky" id="Sky_yxx3c"]
+sky_material = SubResource("ProceduralSkyMaterial_y26ei")
+
+[sub_resource type="Environment" id="Environment_ccer4"]
+background_mode = 2
+sky = SubResource("Sky_yxx3c")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+tonemap_exposure = 1.35
+ssr_fade_in = 0.13995492
+ssr_fade_out = 1.5157166
+glow_intensity = 3.22
+glow_strength = 0.28
+glow_bloom = 0.06
+fog_enabled = true
+fog_light_color = Color(0.20903796, 0.6147407, 0.8791036, 1)
+fog_density = 0.002
+fog_sky_affect = 0.295
+fog_height_density = 7.7036
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.22830316, 0.47838503, 1, 1)
+volumetric_fog_emission = Color(0.7413839, 0.74138486, 0.7413843, 1)
+volumetric_fog_gi_inject = 1.19
+volumetric_fog_anisotropy = -0.15
+volumetric_fog_length = 285.08
+volumetric_fog_detail_spread = 3.4822028
+volumetric_fog_sky_affect = 0.1
+
+[node name="Game Over" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.34062558, 0.9401991, 0, -0.9401991, -0.34062558, 0, 88.572845, 0)
+light_energy = 0.9
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9450973, -0.32678905, 0, 0.32678905, 0.9450973, 0, 1.3021924, 1.8321302)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -575.5
+offset_top = -324.5
+offset_right = 575.5
+offset_bottom = 324.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -189.0
+offset_top = -110.0
+offset_right = 189.0
+offset_bottom = 110.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="Title" type="Label" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "YOU CRASHED"
+label_settings = SubResource("LabelSettings_fkf4o")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Play" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+action_mode = 0
+text = "BACK TO MAIN MENU"
+script = ExtResource("2_ccer4")
+next_scene_path = "uid://vllrma3663vm"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_ccer4")
+
+[connection signal="pressed" from="Control/VBoxContainer/Play" to="Control/VBoxContainer/Play" method="_on_pressed"]

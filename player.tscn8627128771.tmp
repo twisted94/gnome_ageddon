@@ -1,0 +1,24 @@
+[gd_scene load_steps=3 format=3 uid="uid://bc80g40dyydtg"]
+
+[ext_resource type="PackedScene" uid="uid://dwp3wdv8u6s7e" path="res://assets/plane/Player.tscn" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://cv1aap8a26srq" path="res://scripts/camera_3d.gd" id="2_i3pqv"]
+
+[node name="Player" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_onrkg")]
+max_health = 100.0
+player_lives = 3
+min_flight_speed = 50.0
+max_flight_speed = 80.0
+turn_speed = 1.25
+pitch_speed = 0.75
+level_speed = 4.0
+throttle_delta = 30.0
+acceleration = 6.0
+
+[node name="Camera3D" type="Camera3D" parent="." groups=["player_camera"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 7.5602665, 19.528152)
+script = ExtResource("2_i3pqv")
+lerp_speed = 5.0
+target_path = NodePath("../Player")
+offset = Vector3(0, 7, 12)

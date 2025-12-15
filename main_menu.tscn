@@ -1,0 +1,104 @@
+[gd_scene load_steps=9 format=3 uid="uid://vllrma3663vm"]
+
+[ext_resource type="PackedScene" uid="uid://468xl2ht5meg" path="res://assets/plane/plane.tscn" id="2_fu7sn"]
+[ext_resource type="Script" uid="uid://d1upianaoyg6a" path="res://scripts/Button.gd" id="3_fu7sn"]
+[ext_resource type="Script" uid="uid://dkqfk6tu3fbci" path="res://scripts/quitGame.gd" id="4_glbon"]
+[ext_resource type="PackedScene" uid="uid://dbhd4otfsurti" path="res://assets/bomb/Bomb.glb" id="4_jix8l"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_fu7sn"]
+font_size = 52
+outline_size = 12
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_jix8l"]
+sky_top_color = Color(0.26827037, 0.63525504, 0.7068871, 1)
+sky_horizon_color = Color(0.66291654, 0.83996034, 0.92962617, 1)
+ground_bottom_color = Color(0.24313726, 0.7019608, 1, 1)
+ground_horizon_color = Color(0.6560572, 0.8486945, 1, 1)
+ground_curve = 0.04756837
+
+[sub_resource type="Sky" id="Sky_glbon"]
+sky_material = SubResource("ProceduralSkyMaterial_jix8l")
+
+[sub_resource type="Environment" id="Environment_nlkkf"]
+background_mode = 2
+sky = SubResource("Sky_glbon")
+ambient_light_source = 2
+ambient_light_color = Color(1, 1, 1, 1)
+ambient_light_energy = 0.5
+tonemap_exposure = 1.35
+ssr_fade_in = 0.13995492
+ssr_fade_out = 1.5157166
+glow_intensity = 3.22
+glow_strength = 0.28
+glow_bloom = 0.06
+fog_enabled = true
+fog_light_color = Color(0.20903796, 0.6147407, 0.8791036, 1)
+fog_density = 0.002
+fog_sky_affect = 0.295
+fog_height_density = 7.7036
+volumetric_fog_density = 0.01
+volumetric_fog_albedo = Color(0.22830316, 0.47838503, 1, 1)
+volumetric_fog_emission = Color(0.7413839, 0.74138486, 0.7413843, 1)
+volumetric_fog_gi_inject = 1.19
+volumetric_fog_anisotropy = -0.15
+volumetric_fog_length = 285.08
+volumetric_fog_detail_spread = 3.4822028
+volumetric_fog_sky_affect = 0.1
+
+[node name="Main Menu" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -0.34062558, 0.9401991, 0, -0.9401991, -0.34062558, 0, 88.572845, 0)
+light_energy = 0.9
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.9450973, -0.32678905, 0, 0.32678905, 0.9450973, 0, 1.3021924, 1.8321302)
+
+[node name="Plane" parent="." instance=ExtResource("2_fu7sn")]
+transform = Transform3D(-0.49861398, 0.11073013, 0.85972273, 0.5329427, 0.8213652, 0.20330141, -0.68363464, 0.55955184, -0.46855694, 4.23525, 3.5856571, -6.9970603)
+
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 506.0
+offset_bottom = 649.0
+
+[node name="Title" type="Label" parent="Control"]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 79.0
+offset_right = 575.0
+offset_bottom = 151.0
+text = "GNOME Ageddon"
+label_settings = SubResource("LabelSettings_fu7sn")
+vertical_alignment = 1
+uppercase = true
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control"]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 176.0
+offset_right = 270.0
+offset_bottom = 243.0
+
+[node name="Play" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+action_mode = 0
+text = "PLAY GAME"
+script = ExtResource("3_fu7sn")
+next_scene_path = "uid://r7i8o5xny8ul"
+
+[node name="Button" type="Button" parent="Control/VBoxContainer"]
+layout_mode = 2
+text = "QUIT"
+script = ExtResource("4_glbon")
+
+[node name="Root Scene" parent="." instance=ExtResource("4_jix8l")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6945915, 0.6547314, -6.8957148)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_nlkkf")
+
+[connection signal="pressed" from="Control/VBoxContainer/Play" to="Control/VBoxContainer/Play" method="_on_pressed"]
+[connection signal="pressed" from="Control/VBoxContainer/Button" to="Control/VBoxContainer/Button" method="_on_pressed"]
